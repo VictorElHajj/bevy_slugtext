@@ -57,10 +57,10 @@ fn CalcBandLoc(glyphLoc: vec2<i32>, offset: u32) -> vec2<i32> {
     return bandLoc;
 }
 
-@group(#{MATERIAL_BIND_GROUP}) @binding(100) var curveTexture: texture_2d<f32>;
-@group(#{MATERIAL_BIND_GROUP}) @binding(101) var bandTexture: texture_2d<u32>;
-@group(#{MATERIAL_BIND_GROUP}) @binding(102) var<uniform> color: vec4<f32>;
-@group(#{MATERIAL_BIND_GROUP}) @binding(103) var<uniform> bg_color: vec4<f32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(100) var curveTexture: texture_2d<f32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(101) var bandTexture: texture_2d<u32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(102) var<uniform> color: vec4<f32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(103) var<uniform> bg_color: vec4<f32>;
 
 fn SlugRender(curveData: texture_2d<f32>, bandData: texture_2d<u32>, renderCoord: vec2<f32>, bandTransform: vec4<f32>, glyphData: vec4<i32>) -> f32 {
     let emsPerPixel = fwidth(renderCoord);

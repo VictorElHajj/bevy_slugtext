@@ -1,7 +1,9 @@
-#import bevy_pbr::mesh_view_bindings::view
-#import bevy_pbr::mesh_bindings::mesh
-#import bevy_pbr::mesh_functions
-#import bevy_pbr::mesh_functions::{get_world_from_local, mesh_position_local_to_clip}
+import bevy_pbr::render::{
+    mesh_view_bindings::view,
+    mesh_bindings::mesh,
+    mesh_functions,
+    mesh_functions::{get_world_from_local, mesh_position_local_to_clip},
+};
 
 
 // ===================================================
@@ -47,7 +49,7 @@ fn SlugDilate(pos: vec4<f32>, tex: vec4<f32>, jac: vec4<f32>, m0: vec4<f32>, m1:
     return SlugDilateResult(texcoord, vpos);
 }
 
-@group(#{MATERIAL_BIND_GROUP}) @binding(104) var<uniform> billboard: u32;
+@group(constants::MATERIAL_BIND_GROUP) @binding(104) var<uniform> billboard: u32;
 
 struct VertexInput {
     @builtin(instance_index) instance_index: u32,
