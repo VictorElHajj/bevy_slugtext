@@ -25,4 +25,5 @@ pub mod prelude {
     pub use super::component::TextAnchor;
     pub use super::component::TextMaterial;
     pub use super::component::TextMesh;
+    pub use super::component::TextMeshComputed;
 }

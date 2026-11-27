@@ -24,6 +24,8 @@ pub struct TextMesh {
     /// Billboard-only. Which point of the text box is aligned to the entity's anchor. Ignored
     /// for world-space text (which is always laid out baseline-left from the origin).
     pub anchor: TextAnchor,
+    /// Billboard-only. Extra shift of the text from the anchor, in pixels (+y up).
+    pub offset: Vec2,
 }
 
 /// Which point of a text box is placed at the anchor. Vertical positions are relative to the font's
@@ -75,12 +77,17 @@ impl Default for TextMesh {
             billboard: false,
             depth_test: true,
             anchor: TextAnchor::default(),
+            offset: Vec2::ZERO,
         }
     }
 }
 
+/// Added once a `TextMesh`'s glyph mesh is built, with the measured layout.
 #[derive(Component)]
-pub struct TextMeshComputed;
+pub struct TextMeshComputed {
+    /// Advance width of the laid-out text, in the units of [`TextMesh::size`].
+    pub width: f32,
+}
 
 #[derive(Asset, AsBindGroup, Reflect, Debug, Clone, Default)]
 #[bind_group_data(TextMaterialKey)]

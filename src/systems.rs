@@ -27,18 +27,19 @@ pub fn compute_mesh_and_material(
 
         let prepare_text = slug::prepare_text(&face, &text_mesh.text, text_mesh.size);
 
+        let units_per_em = face.units_per_em() as f32;
+        let scale = if units_per_em > 0.0 {
+            text_mesh.size / units_per_em
+        } else {
+            1.0
+        };
+        let width = prepare_text.total_advance * scale;
+
         let mesh = if text_mesh.billboard {
             // Realign the baseline-left layout to the requested anchor (pixel units).
-            let units_per_em = face.units_per_em() as f32;
-            let scale = if units_per_em > 0.0 {
-                text_mesh.size / units_per_em
-            } else {
-                1.0
-            };
-            let width = prepare_text.total_advance * scale;
             let ascender = face.ascender() as f32 * scale;
             let descender = face.descender() as f32 * scale;
-            let shift = text_mesh.anchor.shift(width, ascender, descender);
+            let shift = text_mesh.anchor.shift(width, ascender, descender) + text_mesh.offset;
             prepare_text.mesh_offset(shift.x, shift.y)
         } else {
             prepare_text.mesh()
@@ -47,7 +48,7 @@ pub fn compute_mesh_and_material(
 
         commands
             .entity(entity)
-            .insert(TextMeshComputed)
+            .insert(TextMeshComputed { width })
             .try_remove::<MeshMaterial3d<TextMaterial>>()
             .insert(MeshMaterial3d(text_materials.add(TextMaterial {
                 curve_texture: images.add(prepare_text.curve()),
